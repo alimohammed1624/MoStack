@@ -1,10 +1,4 @@
-<p align="center">
-  <picture>
-    <source srcset="media/wordmark-dark.svg" media="(prefers-color-scheme: dark)">
-    <source srcset="media/wordmark-light.svg" media="(prefers-color-scheme: light)">
-    <img src="media/wordmark-light.svg" alt="MoStack" width="340">
-  </picture>
-</p>
+<h1 align="center">MoStack</h1>
 
 <p align="center">Reusable skills that tell coding agents how to delegate, work GitHub and review with runtime evidence.</p>
 

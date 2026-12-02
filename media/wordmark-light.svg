@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="372" height="112" viewBox="0 0 372 112" role="img" aria-label="MoStack">
-  <!-- mark: three stacked layers -->
-  <rect x="6" y="14" width="84" height="84" rx="18" fill="#0f766e"/>
-  <path d="M48 28 L74 40 L48 52 L22 40 Z" fill="#fff"/>
-  <path d="M27 52 L48 62 L69 52" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
-  <path d="M27 64 L48 74 L69 64" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
-  <text x="110" y="70" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.5" fill="#1f2328">MoStack</text>
-  <text x="112" y="97" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#59636e">skills for coding agents</text>
-</svg>
