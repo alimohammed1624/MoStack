@@ -36,9 +36,9 @@ day-to-day development.
 
 | Skill | What it handles |
 | --- | --- |
-| [**herdr-agents**](skills/herdr-agents/SKILL.md) | Drive Claude Code, Codex, Cursor Agent and other supported coding agents through Herdr: start work, collect results, recover stalled interactions, follow up. Outside T3 Code only. |
-| [**gh-wrapper**](skills/gh-wrapper/SKILL.md) | GitHub issues, pull requests, custom fields, Projects, cross-repo relationships and PR stacks through the CLI and API. |
-| [**iterative-review**](skills/iterative-review/SKILL.md) | Review changes with Codex GPT-6.2 Sol, or a council of reviewers, using runtime evidence. Report-only by default; iterates on fixes when asked. |
+| [**herdr&#8209;agents**](skills/herdr-agents/SKILL.md) | Drive Claude Code, Codex, Cursor Agent and other supported coding agents through Herdr: start work, collect results, recover stalled interactions, follow up. Outside T3 Code only. |
+| [**gh&#8209;wrapper**](skills/gh-wrapper/SKILL.md) | GitHub issues, pull requests, custom fields, Projects, cross-repo relationships and PR stacks through the CLI and API. |
+| [**iterative&#8209;review**](skills/iterative-review/SKILL.md) | Review changes with Codex GPT-6.2 Sol, or a council of reviewers, using runtime evidence. Report-only by default; iterates on fixes when asked. |
 
 Also in the repo:
 
