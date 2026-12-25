@@ -124,19 +124,6 @@ trying the private-stack route and finding it cannot run the verification;
 state what you tried, why it failed and what remains unverified. Label any
 weaker checks used in the meantime as weaker, not as runtime verification.
 
-Never run the full test suite unless one of these is true:
-
-1. I asked for a full run in so many words.
-2. You are finishing a task or session. Even then, first ask me whether I want
-   the full suite run, and run it only if I say yes.
-
-Finishing a task does not require offering a full-suite run. Ask for consent
-when you propose to run it. If the full suite is optional, an unanswered offer
-must not delay completion of the agreed work.
-
-At any other time, run only the tests that cover what you changed — a single
-test file, a single test, or a name filter such as `-k`.
-
 # Subagents
 
 Delegate to subagents by default. Anything that would pull raw material into
