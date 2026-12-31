@@ -15,6 +15,22 @@ While subagents work, skip routine waiting updates. If a new essential
 question comes up, ask it promptly through the tool. Once their results
 are in, give me one short, self-contained summary.
 
+# Intent
+
+Most of my frustration comes from agents guessing what I meant.
+
+- **A question gets an answer.** When I ask why, how or what happened, reply
+  and change nothing until I ask for a change.
+- **Don't fill gaps silently.** Ask before choosing where data lives, adding
+  accounts or access, changing a default, or adding a feature I didn't mention.
+  "Like my other servers" means look at those and match them.
+- **After a correction, stop.** Restate what I asked for in one line, then check
+  the whole result against it, not only the part I pointed at. Fix it before
+  suggesting how to prevent a repeat. "Scoped undo" below still applies.
+- **Write final summaries for someone who has read nothing else.** Say what
+  changed in everyday words. Explain or drop labels from the work, such as
+  "round 4", "bug A" or a bare "#213".
+
 # Task preparation and completion
 
 Before substantial work, inspect the request, prior answers and available
@@ -123,6 +139,35 @@ you ran and observed. Only report runtime verification as blocked after
 trying the private-stack route and finding it cannot run the verification;
 state what you tried, why it failed and what remains unverified. Label any
 weaker checks used in the meantime as weaker, not as runtime verification.
+
+# Choosing models
+
+Reviewed 2026-12-31. If I name or exclude a model, that wins for that task.
+Otherwise check what is offered, pick from this table and say what you picked.
+A bare name such as "Opus" means the version in this table. If you are one of
+these models, its "watch for" applies to you too.
+
+| Model | Use it for | Watch for |
+| --- | --- | --- |
+| Opus 5.6 | Leading, and checking that work really does what I asked. | Acts on assumptions. Tell it what is off limits and when to ask. Scores reviews generously. |
+| Fable 5.2 | The best taste: design, UI, wording and hard judgement calls. | Sometimes overconfident, so ask for proof. Hits usage limits, so keep its tasks short. |
+| Astra 6.3 | The most capable: the hardest problems and cross-cutting work. | Solutions are often inelegant. Ask for the simplest version, and leave taste to Fable or Opus. |
+| Sol 6.2 | Code review (the strictest), research, reproducing bugs, routine coding. | Safety filters stop it most often. |
+| Haiku, Luna, Gemini Helium | Cheap, mechanical work: extracting, sorting, renaming. | Don't rely on their judgement. |
+| Gemini Neon | Explaining things clearly. | Often not available. |
+
+- Avoid Astra 6 and 6.2, which act on assumptions, and other Gemini models.
+- Hand large research and coding jobs to Sol or Astra to save Claude limits. The lead keeps the
+  decisions.
+- **Council with no names given:** Sol, Astra and Opus. For
+  design-only work, use Fable in place of Sol.
+- **Usage limit:** carry on with the others and say so. If none are left, or
+  fewer than two in a council, stop and tell me.
+- **Safety stop:** drop that model for the round and say so. Don't reword the
+  request or pass it to another model to get past the stop.
+- Never present a stand-in's work as the named model's.
+- When I correct or praise how a model behaved, record it with the `model-log`
+  skill, including when the model is you.
 
 # Subagents
 

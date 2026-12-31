@@ -3,7 +3,7 @@
 <p align="center">Reusable skills that tell coding agents how to delegate, work GitHub, review with runtime evidence and design READMEs.</p>
 
 <p align="center">
-  <a href="#the-skills"><img alt="Skills: 4" src="https://img.shields.io/badge/skills-4-0f766e?style=flat-square"></a>
+  <a href="#the-skills"><img alt="Skills: 6" src="https://img.shields.io/badge/skills-6-0f766e?style=flat-square"></a>
   <img alt="Format: SKILL.md" src="https://img.shields.io/badge/format-SKILL.md-informational?style=flat-square">
   <a href="#install"><img alt="Works with Claude Code, Codex, Cursor, Gemini CLI, Pi and OpenCode" src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20%C2%B7%20Pi%20%C2%B7%20OpenCode-6e5494?style=flat-square"></a>
   <img alt="Last commit" src="https://img.shields.io/github/last-commit/alimohammed1624/MoStack?style=flat-square">
@@ -32,12 +32,14 @@ day-to-day development.
 | --- | --- |
 | [**herdr&#8209;agents**](skills/herdr-agents/SKILL.md) | Drive Claude Code, Codex, Cursor Agent and other supported coding agents through Herdr: start work, collect results, recover stalled interactions, follow up. Outside T3 Code only. |
 | [**gh&#8209;wrapper**](skills/gh-wrapper/SKILL.md) | GitHub issues, pull requests, custom fields, Projects, cross-repo relationships and PR stacks through the CLI and API. |
-| [**iterative&#8209;review**](skills/iterative-review/SKILL.md) | Review changes with Codex GPT-6.2 Sol, or a council of reviewers, using runtime evidence. Report-only by default; iterates on fixes when asked. |
+| [**iterative&#8209;review**](skills/iterative-review/SKILL.md) | Review changes with Codex GPT-6.2 Sol, or a council of models you choose, using runtime evidence. Report-only by default; iterates on fixes when asked. |
 | [**readme&#8209;design**](skills/readme-design/SKILL.md) | Write, restyle and fix READMEs: layout, install commands, real screenshots, privacy and checks on the rendered page. |
+| [**model&#8209;log**](skills/model-log/SKILL.md) | Record how models behave and report which ones are reliable for what, from a private local log and T3 Code history. |
+| [**prove&#8209;app**](skills/prove-app/SKILL.md) | Find or write a project's run guide, so agents can start, check and clean up the real app. |
 
 Also in the repo:
 
-- [`AGENTS.md`](AGENTS.md): shared agent instructions on communication, task completion, runtime verification, tests and delegation.
+- [`AGENTS.md`](AGENTS.md): shared agent instructions on communication, intent, choosing models, task completion, runtime verification, tests and delegation.
 - [`docs/codex-exec-swarm.md`](docs/codex-exec-swarm.md): a guide to running a multi-agent swarm by scripting headless `codex exec` runs.
 
 ## Install
@@ -101,6 +103,8 @@ invocation depend on the host agent.
 - **gh-wrapper:** The GitHub CLI (`gh`), authenticated with access to the repositories and organization features you want to manage. The `github/gh-stack` extension is optional for stack CLI operations.
 - **iterative-review:** Access to Codex with `gpt-6.2-sol` through the host's supported delegation tools, plus the runtime tools the project needs. Outside T3 Code, external Codex sessions use `herdr-agents`; PR work uses `gh-wrapper`.
 - **readme-design:** `gh`, authenticated, and Python 3 for the README checks. Chromium or Chrome for the screenshots.
+- **model-log:** Python 3. T3 Code history is optional, as is SSH access to include other machines.
+- **prove-app:** Whatever the project needs to run.
 
 ## Skill details
 
@@ -159,12 +163,15 @@ Example tasks:
 
 <br>
 
-Asks Codex GPT-6.2 Sol, or an independently scoring council of Sol, Astra,
-Opus and Fable when council review is requested, to run the changed
-functionality and back its findings with evidence from browser flows, API
+Asks Codex GPT-6.2 Sol, or an independently scoring council when council review
+is requested, to run the changed functionality and back its findings with evidence from browser flows, API
 requests, commands and state checks. The implementing agent evaluates the
 findings and can push back on changes that expand scope, risk regressions or
 add unnecessary complexity.
+
+Name the council members you want, or leave it to the default in
+[`AGENTS.md`](AGENTS.md). If one hits a usage limit or safety filter, the round
+continues without it and says so.
 
 A plain "review X" or "council review X" is report-only: one round, no code
 changes. The skill iterates only when you give a round count or score target,
@@ -195,6 +202,41 @@ Example requests:
 
 - "Beautify the readme. Take inspiration from my other repos."
 - "Remove the logo from the readme."
+
+</details>
+
+<details>
+<summary><strong>model-log</strong>: learn which models to trust with what</summary>
+
+<br>
+
+Keeps a private log on each machine of findings that did or didn't reproduce and
+of behaviour I corrected or praised. Its
+[script](skills/model-log/scripts/model_log.py) combines that with T3 Code
+history: failed runs, their causes and how often I corrected each lead model.
+It also covers new models: start from what I've heard about one, then learn from
+real use which work suits it.
+
+Example requests:
+
+- "How have the models been doing this month?"
+- "Log that Opus assumed the wrong directory."
+
+</details>
+
+<details>
+<summary><strong>prove-app</strong>: write down how to run a project</summary>
+
+<br>
+
+The first agent to get an app running writes a short guide and then follows it
+from a clean start to prove it works. Later agents use it instead of working it
+out again.
+
+Example requests:
+
+- "Write a run guide for this project."
+- "Check this change in the real app."
 
 </details>
 
