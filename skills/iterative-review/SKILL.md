@@ -1,13 +1,14 @@
 ---
 name: iterative-review
-description: Iteratively review changed code with Codex GPT-6.2 Sol, or an independently scoring council of Sol, Astra, Opus, and Fable when council review is requested, using actual runtime checks and evidence. Use when an iterative review, council review, or a review-fix-verify loop is requested. A plain "review X" or "council review X" request is report-only: one round, no code changes. Iterate only when the user gives a round count, a score target, or asks for fixes. Challenge scope creep and risky fixes, then run the full suite and create or update the PR when it is part of the task.
+description: >-
+  Iteratively review changed code with Codex GPT-6.2 Sol, or an independently scoring council of models when council review is requested, using actual runtime checks and evidence. Use when an iterative review, council review, or a review-fix-verify loop is requested. A plain "review X" or "council review X" request is report-only: one round, no code changes. Iterate only when the user gives a round count, a score target, or asks for fixes. Challenge scope creep and risky fixes, then run the full suite and create or update the PR when it is part of the task.
 ---
 
 # Iterative review
 
 The implementing agent owns the result. By default, delegate independent reviews
 to **Codex using `gpt-6.2-sol`**. When the user requests **council review**, use the
-four-member council described below. Assess the findings. When the user asked
+council described below. Assess the findings. When the user asked
 for fixes (see "Review only unless asked to fix"), make justified fixes and
 repeat according to the stopping rules below. When the result is ready,
 complete the final verification gate and create or update the PR if one is part
@@ -19,7 +20,7 @@ does not establish successful completion.
 A plain request to review something asks for findings only. This applies to a
 single reviewer ("review PR 222", "sol review this branch") and to a council
 ("council review PR 222"): naming the council chooses the reviewers, not a
-loop. Run one review round (in council mode, all four members with their
+loop. Run one review round (in council mode, every member with their
 scores), assess the findings, and report them. Do not edit code, create a
 checkout to fix things, commit, push, run later rounds or start the final gate.
 
@@ -27,7 +28,8 @@ Enter the review-fix loop only when the user states an outcome or asks for
 fixes in their own words:
 
 - **An outcome:** a round count ("3 rounds", "up to 5 rounds") or a score
-  target ("until it scores 9/10"). This makes the review iterative, single or
+  target ("until it scores 9/10"). A bare number after "council" or "score", as in
+  "council 9", is a score target out of 10; it is a round count only with "rounds". This makes the review iterative, single or
   council, under the stopping rules below.
 - **Explicit fixing:** "fix", "iterate", "address the findings", "review and
   fix", "iterative review", "until satisfied".
@@ -86,7 +88,7 @@ concise explanation before any launch. Do not ask the user to choose a new rule.
 The four stopping cases are:
 
 1. **Mutual satisfaction:** the implementing agent and every reviewer are
-   satisfied with the current candidate: all four council members in council
+   satisfied with the current candidate: every council member in council
    mode, or the sole reviewer in individual mode. This is the default when no
    score target or fixed count is specified; the agent's satisfaction alone
    does not meet it.
@@ -100,7 +102,7 @@ The four stopping cases are:
    time; an unchanged score alone is not evidence of stagnation.
 4. **Requested iteration count reached:** the number of counted review rounds
    specified by the user is done, using the accounting below. One council round
-   includes all four reports, not four iterations; one individual round includes
+   includes every member's report and counts once; one individual round includes
    one report.
 
 Check the applicable conditions after each round before continuing. Apply
@@ -218,25 +220,42 @@ only within the recovery allowance above; otherwise report the blocker.
 
 ## Council review
 
-When the user mentions **council review** as the requested review mode, use four
-independent reviewers in **every round: Sol, Astra, Opus, and Fable**. Use
-`gpt-6.2-sol` for Sol; discover the available provider and exact model IDs for
-Astra, Opus, and Fable rather than guessing IDs. Honor user-specified versions
-and settings. If a member is unavailable or its model selection is ambiguous,
-report the issue; ask the user to resolve it only when intervention is necessary
-and the initial launch or a recovery is still allowed. Otherwise, stop as
-blocked. Restored availability does not reset used recovery or iteration
-allowances. Do not silently substitute a model or present a partial council as
-complete.
+When the user asks for a **council** or **council review**, choose
+the members once, before the first round:
 
-Give all four members the same candidate revision, diff boundary, requirements,
+1. Use the members the user names, and leave out any they exclude. "Astra needs
+   to be 6.3" sets a version; it does not make Astra the only member.
+2. If they name none, use the default council in the "Choosing models" section
+   of the user's `AGENTS.md`. Without one, use Sol, Astra and Opus.
+
+Discover the provider and exact model ID for each member rather than guessing.
+Honor user-specified versions and settings. State the council in one line and
+start; don't ask the user to confirm it.
+
+**When a member drops out.** If a usage limit or safety filter stops a member,
+finish the round with the others as long as two remain, and say who is missing
+and why. Such a reduced round counts as complete and uses no recovery allowance; the
+required reports are those of the members still in it. Bring a rate-limited
+member back once its limit resets. Leave a safety-stopped member
+out for the rest of that round, then try it again with the normal brief; never reword the brief or hand it
+to another model to get past the filter. With fewer than two members left, stop
+and report the blocker. Handle any other failure under the recovery rules above.
+Never substitute a model silently or present a reduced council as the full one.
+
+A reduced council can keep the loop going, but losing a strict member makes a
+score target easier to reach. Before a reduced round ends the loop, on a score
+or on mutual satisfaction, try each missing member once on that same candidate.
+If it still can't report, stop and say by name who was missing.
+
+Give every member the same candidate revision, diff boundary, requirements,
 and scoring instructions. Launch independent reviews in parallel where the host
 allows it; isolate mutable test data and respect browser ownership so runtime
 checks do not interfere. Concurrent application instances need separate ports,
 processes, and mutable state. Keep the candidate unchanged until the round
-finishes. If a missing member can later review that unchanged candidate, keep
-the completed reports private and finish the same round; do not count a partial
-round as complete. Replacements remain subject to the recovery allowance.
+finishes. For failures other than a usage limit or safety stop, if a missing member can
+later review that unchanged candidate, keep the completed reports private and
+finish the same round; do not count that partial round as complete. Replacements
+remain subject to the recovery allowance.
 
 Start each member in a fresh context for every round, without inheriting the
 parent conversation or resuming an earlier reviewer session. Provide only the
@@ -269,7 +288,7 @@ candidate change requires the full-round restart and recovery checks above.
 Require each member to return its own **score from 0 to 10** for the current
 candidate, with a brief rationale grounded in correctness, scope, regression
 risk, and runtime evidence, alongside the usual findings and verification gaps.
-Collect all four reports before synthesizing them or reporting their scores to
+Collect every report before synthesizing them or reporting their scores to
 the user; never send one member's report or score to another, even in later
 rounds. Report each member's score and assess the findings using the normal
 iteration and stopping rules. A user-requested score target can end iteration;
@@ -323,6 +342,14 @@ finding, decide whether to accept it, reject it with a concrete reason, or seek
 more evidence. Check that it follows from the requested behavior, applies to the
 current code, and describes a meaningful problem.
 
+**Reproduce before you believe.** Rerun each finding's reproduction yourself
+before fixing or reporting it, and mark it **reproduced**, **not reproduced** or
+**source only** when it can't be run. Reject a finding that doesn't reproduce
+unless you can explain why. Then record the reproduced and not-reproduced counts
+for each reviewer with the [model-log skill](../model-log/SKILL.md). Scores show
+how strict a reviewer is; these counts show how often it is right. Keep them out
+of every reviewer's brief.
+
 Push back when a proposal expands scope, conflicts with intended behavior,
 creates a regression, adds disproportionate complexity, or substitutes a
 stylistic preference for a defect. Explain the relevant requirement, code path,
@@ -366,7 +393,7 @@ iteration is warranted, implement justified fixes within the authorized scope.
 In single-reviewer mode, ask a fresh reviewer to verify the fixes across the
 listed cases and nearby regression risks on the new candidate, and to address
 any disputed findings.
-In council mode, start a fresh four-member round on the new candidate using the
+In council mode, start a fresh council round on the new candidate using the
 isolation rules above. Maintain a short record of accepted findings, their
 resolutions, and rejected or unresolved findings with reasons.
 
