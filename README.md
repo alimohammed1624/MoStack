@@ -1,9 +1,9 @@
 <h1 align="center">MoStack</h1>
 
-<p align="center">Reusable skills that tell coding agents how to delegate, work GitHub and review with runtime evidence.</p>
+<p align="center">Reusable skills that tell coding agents how to delegate, work GitHub, review with runtime evidence and design READMEs.</p>
 
 <p align="center">
-  <a href="#the-skills"><img alt="Skills: 3" src="https://img.shields.io/badge/skills-3-0f766e?style=flat-square"></a>
+  <a href="#the-skills"><img alt="Skills: 4" src="https://img.shields.io/badge/skills-4-0f766e?style=flat-square"></a>
   <img alt="Format: SKILL.md" src="https://img.shields.io/badge/format-SKILL.md-informational?style=flat-square">
   <a href="#install"><img alt="Works with Claude Code, Codex, Cursor, Gemini CLI, Pi and OpenCode" src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20%C2%B7%20Pi%20%C2%B7%20OpenCode-6e5494?style=flat-square"></a>
   <img alt="Last commit" src="https://img.shields.io/github/last-commit/alimohammed1624/MoStack?style=flat-square">
@@ -19,8 +19,8 @@
 ## What it is
 
 MoStack is my stack of reusable skills for coding agents. It captures the
-workflows I want agents to follow when coordinating other agents and working
-with GitHub, so I can hand them a task without repeating the operating
+workflows I want agents to follow when coordinating other agents, working
+with GitHub and writing READMEs, so I can hand them a task without repeating the operating
 instructions every time.
 
 The collection is small and focused. Each skill is built around a job I do in
@@ -33,6 +33,7 @@ day-to-day development.
 | [**herdr&#8209;agents**](skills/herdr-agents/SKILL.md) | Drive Claude Code, Codex, Cursor Agent and other supported coding agents through Herdr: start work, collect results, recover stalled interactions, follow up. Outside T3 Code only. |
 | [**gh&#8209;wrapper**](skills/gh-wrapper/SKILL.md) | GitHub issues, pull requests, custom fields, Projects, cross-repo relationships and PR stacks through the CLI and API. |
 | [**iterative&#8209;review**](skills/iterative-review/SKILL.md) | Review changes with Codex GPT-6.2 Sol, or a council of reviewers, using runtime evidence. Report-only by default; iterates on fixes when asked. |
+| [**readme&#8209;design**](skills/readme-design/SKILL.md) | Write, restyle and fix READMEs: layout, install commands, real screenshots, privacy and checks on the rendered page. |
 
 Also in the repo:
 
@@ -99,6 +100,7 @@ invocation depend on the host agent.
 - **herdr-agents (outside T3 Code):** Herdr and an installed, authenticated CLI for each coding agent you want to drive. Inside T3 Code, use its V2 orchestration instead; Herdr is not required.
 - **gh-wrapper:** The GitHub CLI (`gh`), authenticated with access to the repositories and organization features you want to manage. The `github/gh-stack` extension is optional for stack CLI operations.
 - **iterative-review:** Access to Codex with `gpt-6.2-sol` through the host's supported delegation tools, plus the runtime tools the project needs. Outside T3 Code, external Codex sessions use `herdr-agents`; PR work uses `gh-wrapper`.
+- **readme-design:** `gh`, authenticated, and Python 3 for the README checks. Chromium or Chrome for the screenshots.
 
 ## Skill details
 
@@ -173,6 +175,26 @@ Example requests:
 
 - "Review PR 222." (report only)
 - "Use iterative-review on these changes, then update the PR."
+
+</details>
+
+<details>
+<summary><strong>readme-design</strong>: write READMEs that look good and stay honest</summary>
+
+<br>
+
+Turns my README feedback into a repeatable layout: centered text header, real
+screenshots, one-line install first and long options folded away. It rules out
+generated logos, AI images and private details in text or screenshots.
+
+A bundled [preview script](skills/readme-design/scripts/preview.py) checks jump
+links, local files and alt text, then captures the page as GitHub renders it at
+phone and desktop width in both themes. Small requests stay small edits.
+
+Example requests:
+
+- "Beautify the readme. Take inspiration from my other repos."
+- "Remove the logo from the readme."
 
 </details>
 
