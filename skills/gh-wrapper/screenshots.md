@@ -3,7 +3,7 @@
 A guide, not a gate. Use it when you are asked to put screenshots on a PR or an
 issue. Nothing in `SKILL.md` requires screenshots.
 
-*Adapted from `being-and-becoming/AGENTS.md`. **Not run from this skill:** the
+*Adapted from another project. **Not run from this skill:** the
 upload endpoint below. It is not in GitHub's public REST docs. Before you rely
 on it, upload one throwaway image and check that the returned URL renders on the
 PR page. `gh` 2.46.0 has no `--attach` flag on `gh pr create` or `gh pr edit`.
